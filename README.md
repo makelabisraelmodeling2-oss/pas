@@ -4,34 +4,41 @@ Recreation of the learn-robot project: https://paszea.github.io/learn-robot/
 
 ## Objective
 
-Train a simplified inverse kinematics (IK) model that maps pixel positions in images to robot joint positions. This enables:
-- Zero-shot control by specifying target pixel coordinates
-- Gripper tracking across video frames
-- Motor state prediction from visual input
+Train a simplified inverse kinematics (IK) model that maps pixel positions in images to robot joint positions. This enables zero-shot control by specifying target pixel coordinates.
 
-## Dataset
+## Workflow
 
-Source: `makelab/orange-pick-place_both_cameras_20260803_193834`
-- 10 episodes, 30fps, 4233 total frames
-- Two cameras: front (640x480) and side (640x480)
-- 6 DOF: shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper
+```
+Record (LeRobot) → Cache (~/.cache/huggingface/lerobot/makelab/) → Process (pas/scripts/) → Session (pas/sessions/)
+```
+
+1. Record dataset with LeRobot → saved to cache
+2. Run `process_session.py` to extract frames + motor states
+3. Annotate gripper edge pixel on each frame
+4. Train blind ACT model: pixel (x,y) → motor positions (6 DOF)
 
 ## Directory Structure
 
 ```
 pas/
-├── videos/          # Raw MP4 files (re-encoded to H.264)
-├── frames/          # Extracted frames as PNG
-├── data/            # Motor states + pixel annotations (JSON/CSV)
-├── scripts/         # Processing and training scripts
-├── models/          # Trained IK models
-└── logs/            # Agent activity logs
+├── scripts/           # Reusable processing scripts
+│   └── process_session.py  # Main pipeline script
+├── sessions/          # Working data per recording
+│   └── {dataset_name}/
+│       ├── video_h264.mp4      # Re-encoded video
+│       ├── frames/             # Extracted PNG frames
+│       ├── motor_states.json   # Motor positions per frame
+│       └── frame_metadata.json # Combined: pixel + motor state
+└── models/            # Trained IK models
 ```
 
-## Workflow
+## Key Files
 
-1. Extract frames from video episodes
-2. Annotate gripper edge pixel coordinates on each frame
-3. Extract corresponding motor states from parquet data
-4. Train neural network: pixel (x,y) → motor positions (6 DOF)
-5. Evaluate on test episodes
+- **Source**: `~/.cache/huggingface/lerobot/makelab/{dataset_name}/`
+- **Session**: `~/Desktop/pas/sessions/{dataset_name}/`
+- **Metadata**: `frame_metadata.json` - pixel + motor state per frame
+
+## Dataset Naming
+
+LeRobot datasets follow: `{task}_{date}_{time}`
+Example: `orange-pick-place_both_cameras_20260803_193834`

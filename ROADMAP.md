@@ -1,36 +1,41 @@
 # Roadmap - PAS Project
 
-## Phase 1: Data Preparation [IN PROGRESS]
-- [x] Set up directory structure
-- [x] Understand dataset structure (10 episodes, concatenated video)
-- [ ] Re-encode videos to H.264 for compatibility
-- [ ] Extract individual episodes from concatenated video
-- [ ] Extract frames from each episode
-- [ ] Extract motor states from parquet files
+## Phase 1: Data Pipeline [COMPLETED]
+- [x] Create process_session.py script
+- [x] Re-encode AV1 video to H.264
+- [x] Extract frames from video
+- [x] Extract motor states from parquet
+- [x] Create frame_metadata.json structure
 
-## Phase 2: Annotation
-- [ ] Create annotation tool/script for pixel marking
-- [ ] Mark gripper edge pixel on first frame of each episode
-- [ ] Mark gripper edge pixel on all frames (or keyframes)
+## Phase 2: Annotation [IN PROGRESS]
+- [ ] Create annotation tool (visual frame viewer)
+- [ ] Mark gripper edge pixel on first frame per episode
+- [ ] Interpolate/track pixel across all frames
 - [ ] Validate pixel annotations
 
 ## Phase 3: Model Training
-- [ ] Design neural network architecture (pixel → motor)
-- [ ] Prepare training data (pixel coords + motor states)
-- [ ] Train model on annotated data
-- [ ] Evaluate accuracy on held-out episodes
+- [ ] Design neural network (pixel → motor)
+- [ ] Prepare training data from frame_metadata.json
+- [ ] Train model
+- [ ] Evaluate on test episodes
 
-## Phase 4: Inference & Testing
+## Phase 4: Inference
 - [ ] Load trained model
-- [ ] Run inference on test videos
-- [ ] Visualize predictions vs actual motor positions
-- [ ] Test zero-shot control (if hardware available)
+- [ ] Run on test video
+- [ ] Visualize predictions
+
+## Session Processing
+
+To process a new recording:
+```bash
+conda run -n lerobot python ~/Desktop/pas/scripts/process_session.py <dataset_name>
+```
+
+Example:
+```bash
+conda run -n lerobot python ~/Desktop/pas/scripts/process_session.py orange-pick-place_both_cameras_20260803_193834
+```
 
 ## Current Status
-**Working on**: Phase 1 - Data Preparation
-**Next step**: Re-encode videos and extract frames
-
-## Notes
-- Episode lengths vary: 229-550 frames per episode
-- Total: 4233 frames across 10 episodes
-- Video codec is AV1 (needs re-encoding for compatibility)
+**Working on**: Phase 2 - Annotation
+**Next step**: Build annotation tool for gripper pixel marking
