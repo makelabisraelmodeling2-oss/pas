@@ -8,7 +8,8 @@
 - [x] Create frame_metadata.json structure
 
 ## Phase 2: Annotation [IN PROGRESS]
-- [ ] Create annotation tool (visual frame viewer)
+- [x] Create annotation tool (annotate_gripper.py)
+- [x] Create verification tool (verify_annotations.py)
 - [ ] Mark gripper edge pixel on first frame per episode
 - [ ] Interpolate/track pixel across all frames
 - [ ] Validate pixel annotations

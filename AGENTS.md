@@ -31,6 +31,23 @@ This creates:
 - `motor_states.json` - Motor positions per frame
 - `frame_metadata.json` - Combined pixel + motor data
 
+## Annotating Frames
+
+```bash
+# Launch annotation tool
+python ~/Desktop/pas/scripts/annotate_gripper.py [session_name]
+
+# Verify annotations (create video)
+python ~/Desktop/pas/scripts/verify_annotations.py [session_name]
+```
+
+Controls in annotation tool:
+- Click: Mark gripper edge pixel
+- n/p: Next/previous frame
+- e: Jump to next episode
+- s: Save annotations
+- q: Quit
+
 ## Naming Conventions
 - **Datasets**: `{task}_{date}_{time}` (LeRobot convention)
 - **Frames**: `frame_00001.png` to `frame_NNNNN.png`

@@ -43,9 +43,14 @@
 - `sessions/orange-pick-place_both_cameras_20260803_193834/motor_states.json`
 - `sessions/orange-pick-place_both_cameras_20260803_193834/frame_metadata.json`
 
+#### Completed (cont.)
+7. ✅ Created annotation tool (annotate_gripper.py)
+8. ✅ Created verification tool (verify_annotations.py)
+9. ✅ Installed gh CLI for GitHub authentication
+
 #### Next Steps
-1. Build annotation tool for gripper pixel marking
-2. Connect to GitHub remote repository
+1. Run annotation tool to mark gripper pixels
+2. Push to GitHub (after gh auth login)
 
 #### Notes
 - New workflow: Record → Cache → Process → Session
