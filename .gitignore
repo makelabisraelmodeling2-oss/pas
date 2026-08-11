@@ -1,8 +1,9 @@
 # Videos (large files, use LFS or skip)
 videos/*.mp4
+sessions/*/video_h264.mp4
 
-# Frames (large numbers of PNGs)
-frames/*.png
+# Frames (large numbers of PNGs - regenerate with process_session.py)
+sessions/*/frames/*.png
 
 # Python cache
 __pycache__/
