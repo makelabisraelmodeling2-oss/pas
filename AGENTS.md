@@ -1,69 +1,31 @@
 # Agent Rules - PAS Project
 
 ## Project Context
-Train a simplified IK model to map pixel positions to robot joint positions for SO-101 arms (blind ACT).
+Train simplified IK model: pixel (x,y) → motor positions (6 DOF) for SO-101 arms.
+Based on: https://paszea.github.io/learn-robot/
 
-## Workflow
-```
-Record → Cache → Process → Session → Annotate → Train
-```
-
-1. **Record**: LeRobot saves to `~/.cache/huggingface/lerobot/makelab/`
-2. **Process**: Run `process_session.py` to create session
-3. **Annotate**: Mark gripper pixel in `frame_metadata.json`
-4. **Train**: Use annotations to train IK model
-
-## Key Locations
-- **LeRobot cache**: `~/.cache/huggingface/lerobot/makelab/`
-- **Pas project**: `~/Desktop/pas/`
-- **Sessions**: `~/Desktop/pas/sessions/{dataset_name}/`
-
-## Processing a New Session
-
+## Quick Start
 ```bash
-# From cache to session
+# Process new recording
 conda run -n lerobot python ~/Desktop/pas/scripts/process_session.py <dataset_name>
+
+# Start annotation server
+cd ~/Desktop/pas && conda run -n lerobot python server.py <session_name>
+# Open http://localhost:8080
 ```
 
-This creates:
-- `video_h264.mp4` - H.264 encoded video (double-click playable)
-- `frames/` - Extracted PNG frames
-- `motor_states.json` - Motor positions per frame
-- `frame_metadata.json` - Combined pixel + motor data
+## Directory Structure
+- **Cache**: `~/.cache/huggingface/lerobot/makelab/` (LeRobot recordings)
+- **Sessions**: `~/Desktop/pas/sessions/{dataset_name}/`
+- **Scripts**: `~/Desktop/pas/scripts/`
+- **Server**: `~/Desktop/pas/server.py`
 
-## Annotating Frames
-
-```bash
-# Launch annotation tool
-python ~/Desktop/pas/scripts/annotate_gripper.py [session_name]
-
-# Verify annotations (create video)
-python ~/Desktop/pas/scripts/verify_annotations.py [session_name]
-```
-
-Controls in annotation tool:
-- Click: Mark gripper edge pixel
-- n/p: Next/previous frame
-- e: Jump to next episode
-- s: Save annotations
-- q: Quit
-
-## Naming Conventions
-- **Datasets**: `{task}_{date}_{time}` (LeRobot convention)
-- **Frames**: `frame_00001.png` to `frame_NNNNN.png`
-- **Metadata**: JSON format with pixel coordinates + motor states
-
-## Motor State Format
-```json
-{
-  "shoulder_pan.pos": 0.123,
-  "shoulder_lift.pos": -0.456,
-  "elbow_flex.pos": 0.789,
-  "wrist_flex.pos": -0.123,
-  "wrist_roll.pos": 0.456,
-  "gripper.pos": 0.789
-}
-```
+## Key Files
+- `server.py` - Web annotation tool (main UI)
+- `scripts/process_session.py` - Data processing pipeline
+- `sessions/*/frame_metadata.json` - Pixel + motor data per frame
+- `sessions/*/motor_states.json` - Raw motor positions
+- `sessions/*/frames/` - Extracted PNG frames
 
 ## Frame Metadata Format
 ```json
@@ -72,12 +34,32 @@ Controls in annotation tool:
   "frame_index": 0,
   "episode_index": 0,
   "timestamp": 0.033,
-  "motors": {...},
-  "gripper_pixel": {"x": 320, "y": 240}  // To be annotated
+  "motors": {
+    "shoulder_pan.pos": 0.123,
+    "shoulder_lift.pos": -0.456,
+    "elbow_flex.pos": 0.789,
+    "wrist_flex.pos": -0.123,
+    "wrist_roll.pos": 0.456,
+    "gripper.pos": 0.789
+  },
+  "gripper_pixel": {"x": 320, "y": 240}
 }
 ```
 
-## Video Processing Rules
-- Re-encode AV1 to H.264 for compatibility
-- Use `-crf 23` for good quality/size balance
-- Extract frames at original resolution (640x480)
+## Conventions
+- Use `conda run -n lerobot` for Python commands
+- Videos re-encoded to H.264 for compatibility
+- Server runs on port 8080 (reuse_address enabled)
+- Git commits: descriptive messages, no secrets
+
+## Known Issues
+- Template matching loses track on fast movements
+- Server dies if port not freed first: `fuser -k 8080/tcp`
+- Large JSON responses (4233 frames) - API works fine
+
+## Next Steps
+1. Improve tracking: try OpenCSRT/KCF tracker
+2. Mark keyframes per episode, interpolate between
+3. Design neural network: pixel → motor positions
+4. Train on annotated data
+5. Test inference on new episodes

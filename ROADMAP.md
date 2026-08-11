@@ -1,42 +1,37 @@
 # Roadmap - PAS Project
 
-## Phase 1: Data Pipeline [COMPLETED]
-- [x] Create process_session.py script
-- [x] Re-encode AV1 video to H.264
-- [x] Extract frames from video
-- [x] Extract motor states from parquet
+## Phase 1: Data Pipeline ✅ COMPLETED
+- [x] Process LeRobot recordings → sessions
+- [x] Re-encode AV1 to H.264
+- [x] Extract frames (4233 PNGs)
+- [x] Extract motor states (6 DOF per frame)
 - [x] Create frame_metadata.json structure
 
-## Phase 2: Annotation [IN PROGRESS]
-- [x] Create annotation tool (annotate_gripper.py)
-- [x] Create verification tool (verify_annotations.py)
-- [ ] Mark gripper edge pixel on first frame per episode
-- [ ] Interpolate/track pixel across all frames
-- [ ] Validate pixel annotations
+## Phase 2: Annotation Tool 🔄 IN PROGRESS
+- [x] Web-based annotation UI
+- [x] Auto-tracking via template matching
+- [x] Manual fix capability (click to correct)
+- [ ] Improve tracking accuracy (CSRT/KCF)
+- [ ] Keyframe marking + interpolation
 
-## Phase 3: Model Training
-- [ ] Design neural network (pixel → motor)
-- [ ] Prepare training data from frame_metadata.json
+## Phase 3: Model Training ⏳ PENDING
+- [ ] Design pixel→motor neural network
+- [ ] Prepare training data
 - [ ] Train model
 - [ ] Evaluate on test episodes
 
-## Phase 4: Inference
+## Phase 4: Inference ⏳ PENDING
 - [ ] Load trained model
 - [ ] Run on test video
 - [ ] Visualize predictions
+- [ ] Test zero-shot control
 
-## Session Processing
+## Known Issues
+- Template matching loses track on fast movements
+- Need to try OpenCV CSRT/KCF trackers
+- May need keyframe approach (mark every N frames)
 
-To process a new recording:
-```bash
-conda run -n lerobot python ~/Desktop/pas/scripts/process_session.py <dataset_name>
-```
-
-Example:
-```bash
-conda run -n lerobot python ~/Desktop/pas/scripts/process_session.py orange-pick-place_both_cameras_20260803_193834
-```
-
-## Current Status
-**Working on**: Phase 2 - Annotation
-**Next step**: Build annotation tool for gripper pixel marking
+## Next Session Priorities
+1. Fix tracking (try CSRT tracker)
+2. Test with different episodes
+3. Start model architecture design

@@ -1,58 +1,53 @@
 # Agent Activity Log - PAS Project
 
-## 2026-08-03
+## 2026-08-11 - Session Summary
 
-### Session 1: Project Setup
-**Agent**: opencode
-**Duration**: ~10 minutes
+### What Was Built
+1. **Data Processing Pipeline** (`scripts/process_session.py`)
+   - Processes LeRobot cache recordings
+   - Re-encodes AV1 → H.264
+   - Extracts frames, motor states
+   - Creates frame_metadata.json
 
-#### Actions Completed
-1. Created project directory structure at `~/Desktop/pas/`
-2. Set up subdirectories: videos/, frames/, data/, scripts/, models/, logs/
-3. Created README.md with project overview
-4. Created ROADMAP.md with task tracking
-5. Created AGENTS.md with agent rules and conventions
-6. Analyzed dataset structure:
-   - 10 episodes concatenated into single MP4 (AV1 codec)
-   - Total: 4233 frames at 30fps (141.1 seconds)
-   - Episode lengths: [550, 452, 441, 399, 495, 229, 365, 469, 435, 398]
-7. Created processing scripts:
-   - `reencode_video.sh`: Convert AV1 to H.264
-   - `extract_frames.sh`: Extract frames from video
-   - `extract_motor_states.py`: Extract motor states from parquet
-   - `extract_episodes.py`: Split concatenated video into episodes
+2. **Web Annotation Tool** (`server.py`)
+   - Browser-based UI on port 8080
+   - Click to mark gripper pixel
+   - Auto-track via template matching
+   - Manual fix capability
 
-#### Key Discoveries
-- LeRobot v3 format concatenates all episodes into single video file
-- Episode boundaries stored in parquet metadata, not in video
-- AV1 codec requires re-encoding for standard video players
-- Motor states available in parquet format with 6 DOF per frame
+3. **Supporting Scripts**
+   - `track_gripper.py` - CLI tracking
+   - `annotate_gripper.py` - OpenCV GUI (needs display)
+   - `verify_annotations.py` - Create preview video
 
-#### Completed
-1. ✅ Created process_session.py - reusable pipeline script
-2. ✅ Processed first session: orange-pick-place_both_cameras_20260803_193834
-3. ✅ Re-encoded AV1 to H.264
-4. ✅ Extracted 4233 frames
-5. ✅ Extracted motor states (6 DOF per frame)
-6. ✅ Created frame_metadata.json structure
+### Directory Structure Established
+```
+pas/
+├── server.py                 # Main annotation server
+├── scripts/                  # Processing tools
+├── sessions/{dataset_name}/  # Working data per recording
+├── logs/                     # Activity logs
+├── README.md                 # Full documentation
+├── ROADMAP.md                # Task tracking
+└── AGENTS.md                 # Agent rules
+```
 
-#### Files Created
-- `scripts/process_session.py` - Main processing script
-- `sessions/orange-pick-place_both_cameras_20260803_193834/video_h264.mp4`
-- `sessions/orange-pick-place_both_cameras_20260803_193834/frames/` (4233 PNGs)
-- `sessions/orange-pick-place_both_cameras_20260803_193834/motor_states.json`
-- `sessions/orange-pick-place_both_cameras_20260803_193834/frame_metadata.json`
+### Dataset Processed
+- **Name**: orange-pick-place_both_cameras_20260803_193834
+- **Frames**: 4233 (10 episodes, 30fps)
+- **Status**: Ready for annotation
 
-#### Completed (cont.)
-7. ✅ Created annotation tool (annotate_gripper.py)
-8. ✅ Created verification tool (verify_annotations.py)
-9. ✅ Installed gh CLI for GitHub authentication
+### Known Issues
+- Template matching loses track on fast movements
+- Need better tracking algorithm (CSRT/KCF)
+- May need keyframe approach
 
-#### Next Steps
-1. Run annotation tool to mark gripper pixels
-2. Push to GitHub (after gh auth login)
+### Next Session Should
+1. Fix tracking algorithm
+2. Test annotation on different episodes
+3. Start model architecture design
+4. Push to GitHub (after `gh auth login`)
 
-#### Notes
-- New workflow: Record → Cache → Process → Session
-- Each session self-contained with video, frames, motor states
-- frame_metadata.json ready for pixel annotations
+### GitHub Status
+- Repo initialized, remote configured
+- Needs `gh auth login` then `git push -u origin master`
