@@ -316,6 +316,7 @@ def main():
     print(f"Frames: {len(metadata)}")
     print(f"Open: http://localhost:{PORT}\n")
 
+    socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer(("", PORT), Handler) as httpd:
         httpd.session_dir = session_dir
         httpd.session_name = session_dir.name
