@@ -138,15 +138,15 @@ async function init(){
 function load(i){
   if(i<0||i>=meta.length)return;
   idx=i;
-  const im=new Image();
-  im.onload=()=>{cv.width=im.width;cv.height=im.height;draw()};
-  im.src='/frame/'+i;
+  img=new Image();
+  img.onload=()=>{cv.width=img.width;cv.height=img.height;draw()};
+  img.src='/frame/'+i;
   update();
 }
 
 function draw(){
   ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
-  if(!img)return;
+  if(!img||!img.complete)return;
   ctx.drawImage(img,0,0);
   const m=meta[idx];
   if(m.px!==null){
