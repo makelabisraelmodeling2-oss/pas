@@ -29,24 +29,25 @@
 - Motor states available in parquet format with 6 DOF per frame
 
 #### Completed
-1. ✅ Re-encoded AV1 video to H.264 (front_h264.mp4)
-2. ✅ Split concatenated video into 10 individual episodes
-3. ✅ Extracted motor states from parquet (4233 frames, 6 DOF each)
-4. ✅ Created episode ranges mapping
-5. ✅ Initialized git repository
+1. ✅ Created process_session.py - reusable pipeline script
+2. ✅ Processed first session: orange-pick-place_both_cameras_20260803_193834
+3. ✅ Re-encoded AV1 to H.264
+4. ✅ Extracted 4233 frames
+5. ✅ Extracted motor states (6 DOF per frame)
+6. ✅ Created frame_metadata.json structure
 
 #### Files Created
-- `videos/front_h264.mp4` - Full re-encoded video (H.264)
-- `videos/episodes/episode_000.mp4` to `episode_009.mp4` - Individual episodes
-- `data/motor_states.json` - Motor positions for all 4233 frames
-- `data/episode_ranges.json` - Frame ranges for each episode
+- `scripts/process_session.py` - Main processing script
+- `sessions/orange-pick-place_both_cameras_20260803_193834/video_h264.mp4`
+- `sessions/orange-pick-place_both_cameras_20260803_193834/frames/` (4233 PNGs)
+- `sessions/orange-pick-place_both_cameras_20260803_193834/motor_states.json`
+- `sessions/orange-pick-place_both_cameras_20260803_193834/frame_metadata.json`
 
 #### Next Steps
-1. Extract frames from episodes (frames/ directory)
-2. Begin annotation tool development
-3. Connect to GitHub remote repository
+1. Build annotation tool for gripper pixel marking
+2. Connect to GitHub remote repository
 
 #### Notes
-- H.264 videos can be played with double-click on most systems
-- Motor states include: shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper
-- Each episode has varying length (229-550 frames)
+- New workflow: Record → Cache → Process → Session
+- Each session self-contained with video, frames, motor states
+- frame_metadata.json ready for pixel annotations
