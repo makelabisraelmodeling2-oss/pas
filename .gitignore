@@ -1,0 +1,21 @@
+# Videos (large files, use LFS or skip)
+videos/*.mp4
+
+# Frames (large numbers of PNGs)
+frames/*.png
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.log
